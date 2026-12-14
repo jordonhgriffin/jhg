@@ -1,2 +1,9 @@
 name = "jhg"
 pages_build_output_dir = "."
+compatibility_date = "2026-07-29"
+
+# Contact form: functions/api/contact.js forwards to this Worker,
+# which sends the email (see contact-worker/).
+[[services]]
+binding = "CONTACT"
+service = "jhg-contact"

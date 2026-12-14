@@ -26,7 +26,9 @@ Do not re-add `wrangler.jsonc` (Workers config) — it conflicts with Pages and 
 ├── img/                # All images (same folder as HTML — intentional)
 ├── robots.txt
 ├── sitemap.xml
-├── wrangler.toml
+├── wrangler.toml       # Pages config + CONTACT service binding
+├── functions/api/contact.js   # Pages Function: POST /api/contact (contact form)
+├── contact-worker/     # jhg-contact Worker: sends contact-form email
 ├── vscode-settings/    # VS Code profiles and theme (intentionally committed)
 │   ├── profile-3-6-2026.code-profile
 │   ├── profile-3-11-2026.code-profile
@@ -190,6 +192,29 @@ Custom domain is managed in Cloudflare dashboard → Pages → jhg → Custom do
 DNS is handled by Cloudflare automatically when the custom domain is added there.
 
 ---
+
+## Contact Form
+
+The Connect section's form POSTs to `functions/api/contact.js` (Pages Function).
+It drops bots silently (hidden `website` honeypot field, and submits faster than
+3s after page load), then forwards JSON to the **`jhg-contact` Worker** via the
+`CONTACT` service binding. The Worker sends the email with a `send_email` binding
+locked to `jordon@wonderland-digital.com` (a verified Email Routing destination on
+the account), from `contact@jordonhgriffin.com`, with `replyTo` set to the
+visitor's address. It also rate-limits each IP to 3 messages a minute.
+
+- **Why a separate Worker:** Pages Functions don't support the `send_email`
+  binding, but they do support service bindings.
+- The Worker has no public URL (`workers_dev = false`, no routes). Deploy it on
+  its own: `cd contact-worker && npx wrangler deploy`. A push to `main` does
+  NOT deploy it.
+- Sending only to a verified destination works on the free plan and needs no
+  Email Sending onboarding. Email Routing must stay enabled on jordonhgriffin.com.
+- Local test: run `npx wrangler dev --port 8790 --inspector-port 9230` in
+  `contact-worker/` and `npx wrangler pages dev . --inspector-port 9231` in the
+  repo root. The binding has `remote = true`, so local tests send real mail.
+- Local wrangler 4.114's runtime only supports compatibility dates up to
+  2026-07-29; don't raise `compatibility_date` past that without upgrading wrangler.
 
 ## .gitignore
 

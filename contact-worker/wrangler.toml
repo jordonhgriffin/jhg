@@ -1,0 +1,21 @@
+# Sends contact-form messages from jordonhgriffin.com.
+# Not publicly reachable (workers_dev = false, no routes): the jhg Pages
+# Function at /api/contact calls it through a service binding.
+name = "jhg-contact"
+main = "./src/index.js"
+compatibility_date = "2026-07-29"
+workers_dev = false
+preview_urls = false
+
+# Email Routing destination (already verified in the Cloudflare account).
+# The binding can only ever send to this one address.
+[[send_email]]
+name = "EMAIL"
+destination_address = "jordon@wonderland-digital.com"
+remote = true  # local `wrangler dev` sends real mail through Cloudflare
+
+# Per-visitor throttle: 3 messages a minute per IP.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2601"
+simple = { limit = 3, period = 60 }

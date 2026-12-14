@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Version 26.10.1.1 - remove Sites section (now lives only on Mind of Jordon) -->
+<!-- Version 26.12.14.1 - rewrite Experience in first-person voice; add contact form (Cloudflare Email Routing) -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -595,9 +595,11 @@
         color: var(--dark-bg);
       }
 
-      .cta-button a {
-        color: inherit;
+      a.cta-button {
+        display: inline-block;
         text-decoration: none;
+        font-family: inherit;
+        line-height: normal;
       }
 
       #cta-container {
@@ -2541,6 +2543,70 @@
       h4 {
         font-family: "Lora", "Inter", -apple-system, BlinkMacSystemFont, serif;
       }
+      /* Contact form (Connect section) — sends via /api/contact */
+      #contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 560px;
+        margin: 24px auto 32px;
+        text-align: left;
+      }
+      #contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.9em;
+        color: var(--text-color);
+      }
+      #contact-form input,
+      #contact-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 0;
+        font: inherit;
+        font-size: 16px;
+        background-color: rgba(255, 255, 255, 0.75);
+        color: var(--text-color);
+      }
+      #contact-form textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      #contact-form input:focus,
+      #contact-form textarea:focus {
+        outline: none;
+        box-shadow: 0 0 12px var(--glow-effect, rgba(0, 0, 0, 0.15));
+      }
+      [data-theme="dark"] #contact-form input,
+      [data-theme="dark"] #contact-form textarea {
+        background-color: rgba(20, 20, 20, 0.6);
+        border-color: #555;
+        color: #fff;
+      }
+      #contact-form .contact-trap {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      #contact-form .cta-button {
+        align-self: center;
+        margin-top: 4px;
+      }
+      #contact-form .cta-button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      #contact-status {
+        min-height: 1.4em;
+        margin: 0;
+        text-align: center;
+        font-size: 0.9em;
+      }
     </style>
     <script>
 
@@ -2749,16 +2815,28 @@
               </h4>
               <p class="date">August 2025 - Present</p>
               <p>
-                In my current role at Verizon, I specialize in maintaining and
-                troubleshooting telecommunications infrastructure in central
-                office facilities. My responsibilities encompass installing,
-                configuring, and maintaining network equipment including
-                switches, routers, and transmission systems. I perform routine
-                maintenance, diagnostics, and repairs on telecommunications
-                equipment to ensure optimal network performance and reliability.
-                A key aspect of my role involves working with advanced
-                telecommunications technologies and ensuring compliance with
-                industry standards and safety protocols.
+                This is where the internet stops being abstract. I work inside a
+                central office, one of the buildings your calls and data pass
+                through, installing, configuring, and maintaining the switches,
+                routers, and transmission gear that keep everything moving. A lot
+                of the job is diagnosis: something isn't behaving right, and I
+                trace it until I find out why. It's the most hands-on systems work
+                I've done, and it's given me real respect for the people who built
+                these networks and for the standards and safety practices that
+                keep them running.
+              </p>
+            </div>
+            <div class="experience-item">
+              <h4>Chief Technology Officer - <a href="https://wonderland-digital.com" target="_blank">Wonderland Digital</a></h4>
+              <p class="date">2022 - Present</p>
+              <p>
+                At Wonderland Digital I handle the technical side: the overall
+                approach, the websites, the email campaigns, and the tools that tie
+                them together. I advise on cloud and IoT setups so the business
+                runs on technology that fits it instead of fighting it. One of the
+                things I've built is a set of ETL pipelines that pull sales and
+                advertising data into one place, so decisions come from real
+                numbers instead of guesses.
               </p>
             </div>
             <div class="experience-item">
@@ -2770,35 +2848,27 @@
               </h4>
               <p class="date">2025</p>
               <p>
-                At The First Electronics Corporation, I specialized in
-                comprehensive electrical testing and quality inspections for
-                level 3 custom cable harness assemblies. My responsibilities
-                encompassed executing detailed quality control procedures to
-                ensure strict compliance with industry standards and
-                specifications. I maintained inspection records to guarantee
-                product traceability and quality assurance throughout the
-                manufacturing process. A key aspect of my role involved
-                proactively identifying and reporting potential quality issues
-                to prevent defects in final products. I worked closely with the
-                production team to maintain high quality standards.
+                Before Verizon, I tested and inspected level 3 custom cable harness
+                assemblies, the wiring that ends up inside other companies'
+                equipment. A harness can look perfect and still fail, so the work
+                was electrical testing, careful inspection, and keeping records
+                good enough that any assembly could be traced back to how it was
+                built. I flagged issues early and worked with the production team
+                to fix them before they ever reached a customer. It taught me to
+                pay attention to the small connections everything else depends on.
               </p>
             </div>
             <div class="experience-item">
               <h4>Project Manager - A Rose Affair</h4>
               <p class="date">2021 - 2024</p>
               <p>
-                As Project Manager at A Rose Affair, I played a pivotal role in
-                establishing the company's foundational business operations. I
-                developed and implemented efficient delivery workflows and order
-                processing systems that supported the company's growth
-                trajectory. My financial oversight ensured effective resource
-                management and cost-efficient operations. A significant
-                achievement was the development and launch of a cross-platform
-                landing page integrated with a point-of-sale (POS) system, which
-                substantially enhanced customer experience and sales
-                performance. I also managed vendor relationships and coordinated
-                inventory logistics, ensuring a seamless supply chain operation
-                with reliable stock levels.
+                A Rose Affair was a small business I helped build from the ground
+                up. I set up the operations behind it: how orders came in, how
+                deliveries went out, and how we tracked money, vendors, and
+                inventory so we never ran short. I also built a landing page that
+                worked across devices and connected to our point-of-sale system,
+                which made ordering easier for customers and helped sales grow.
+                It was my first real lesson that a business is a system too.
               </p>
             </div>
             <div class="experience-item">
@@ -2810,31 +2880,13 @@
               </h4>
               <p class="date">2023</p>
               <p>
-                During my time at UGA's Enterprise Information Technology
-                Services, I spearheaded the transition to a Salesforce
-                application, transforming workflows from a legacy
-                request-response model to a modern self-service portal. This
-                implementation featured automated ticketing and a customized
-                knowledge base. I managed bi-weekly sprint cycles, maintaining
-                detailed documentation and delivering regular updates to
-                stakeholders to ensure a smooth and efficient upgrade process.
-              </p>
-            </div>
-            <div class="experience-item">
-              <h4>Chief Technology Officer - <a href="https://wonderland-digital.com" target="_blank">Wonderland Digital</a></h4>
-              <p class="date">2022 - Present</p>
-              <p>
-                As Chief Technology Officer at Wonderland Digital, I lead the
-                technology strategy and oversee the development of scalable
-                solutions that drive business growth. I architect and implement
-                web solutions and email campaigns that enhance operational
-                workflows and communication efficiency. I provide strategic
-                consulting on IoT integrations and cloud technologies, helping
-                align business operations with industry standards. A key
-                accomplishment has been streamlining data management through ETL
-                processes for sales and advertising data, which enables
-                actionable insights and process optimization across the
-                organization.
+                At UGA's central IT department, I was part of a student team that
+                led the move from an old request-and-wait help desk to a
+                Salesforce self-service portal with automated ticketing and a
+                custom knowledge base. We ran two-week sprints, kept the
+                documentation current, and kept stakeholders in the loop so the
+                switch didn't disrupt anyone. Most of the work was understanding
+                how people actually asked for help, then designing around that.
               </p>
             </div>
             <div class="experience-item">
@@ -2848,13 +2900,13 @@
               </h4>
               <p class="date">2021 - 2022</p>
               <p>
-                As a Camp Counselor at Rock Eagle Georgia 4-H Center, I was
-                responsible for delivering engaging educational programs and
-                leading hands-on activities including high-rope courses, nature
-                trails, herpetology, and wellness classes. I implemented youth
-                development strategies to create meaningful, growth-oriented
-                experiences in a dynamic camp environment, helping young
-                participants develop new skills and confidence.
+                I grew up in 4-H, and Rock Eagle was a big part of that. In
+                college I came back as a counselor to give kids the same kind of
+                experience I had as a child. I led high ropes courses, nature
+                trails, herpetology sessions, and wellness classes. It was an
+                early lesson in ecosystems, both the literal ones out on the trail
+                and the social ones inside a cabin full of kids figuring each
+                other out.
               </p>
             </div>
           </div>
@@ -2894,6 +2946,26 @@
               Interested in collaborating or have any questions? Feel free to
               reach out!
             </p>
+            <form id="contact-form" action="/api/contact" method="post">
+              <label>
+                Name
+                <input type="text" name="name" autocomplete="name" maxlength="100" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" autocomplete="email" maxlength="200" required />
+              </label>
+              <label>
+                Message
+                <textarea name="message" maxlength="5000" required></textarea>
+              </label>
+              <div class="contact-trap" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <input type="hidden" name="t" />
+              <button type="submit" class="cta-button">Send message</button>
+              <p id="contact-status" role="status" aria-live="polite"></p>
+            </form>
             <div id="contact-info">
               <p>Location: Chelsea, MA</p>
               <div class="social-buttons">
@@ -2976,16 +3048,8 @@
                 </a>
               </div>
               <div id="cta-container">
-                <button class="cta-button">
-                  <a href="https://github.com/jordonhgriffin" target="_blank"
-                    >GitHub</a
-                  >
-                </button>
-                <button class="cta-button">
-                  <a href="https://mind-of.jordonhgriffin.com" target="_blank"
-                    >Sites</a
-                  >
-                </button>
+                <a class="cta-button" href="https://github.com/jordonhgriffin" target="_blank" rel="noopener">GitHub</a>
+                <a class="cta-button" href="https://mind-of.jordonhgriffin.com" target="_blank" rel="noopener">Sites</a>
               </div>
             </div>
           </div>
@@ -3373,6 +3437,36 @@
         requestAnimationFrame(step);
       })();
     </script>
-    <footer>Version 26.10.1.1 · Made by <a href="https://jordonhgriffin.com">JHG</a> on <a href="https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)" target="_blank" rel="noopener">MacBook Pro Silicon</a></footer>
+    <footer>Version 26.12.14.1 · Made by <a href="https://jordonhgriffin.com">JHG</a> on <a href="https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)" target="_blank" rel="noopener">MacBook Pro Silicon</a></footer>
+    <script>
+      // Contact form: submit in the background and show the result inline.
+      (function () {
+        const form = document.getElementById("contact-form");
+        if (!form) return;
+        const status = document.getElementById("contact-status");
+        const button = form.querySelector("button[type=submit]");
+        form.elements.t.value = Date.now();
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          button.disabled = true;
+          status.textContent = "Sending…";
+          try {
+            const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok) {
+              form.reset();
+              form.elements.t.value = Date.now();
+              status.textContent = "Thanks! Your message is on its way.";
+            } else {
+              status.textContent = data.error || "Something went wrong. Please try again.";
+            }
+          } catch {
+            status.textContent = "Couldn't reach the server. Please try again.";
+          } finally {
+            button.disabled = false;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
